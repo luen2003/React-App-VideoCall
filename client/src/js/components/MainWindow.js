@@ -92,7 +92,7 @@ function MainWindow({ startCall }) {
     <div className="container main-window">
       <div>
         <h3>
-          Hi, your ID is
+          Hi, your username is
           <input
             ref={inputRef}
             type="text"

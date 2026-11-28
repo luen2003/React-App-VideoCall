@@ -2,7 +2,36 @@ import MediaDevice from './MediaDevice';
 import Emitter from './Emitter';
 import socket from './socket';
 
-const PC_CONFIG = { iceServers: [{ urls: ['stun:stun.l.google.com:19302'] }] };
+const PC_CONFIG = {
+  iceServers:
+    [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+      {
+        urls: "stun:stun.relay.metered.ca:80",
+      },
+      {
+        urls: "turn:global.relay.metered.ca:80",
+        username: "2346258c0fefe294d3ef1688",
+        credential: "38JiMGxcEgEc6RFu",
+      },
+      {
+        urls: "turn:global.relay.metered.ca:80?transport=tcp",
+        username: "2346258c0fefe294d3ef1688",
+        credential: "38JiMGxcEgEc6RFu",
+      },
+      {
+        urls: "turn:global.relay.metered.ca:443",
+        username: "2346258c0fefe294d3ef1688",
+        credential: "38JiMGxcEgEc6RFu",
+      },
+      {
+        urls: "turns:global.relay.metered.ca:443?transport=tcp",
+        username: "2346258c0fefe294d3ef1688",
+        credential: "38JiMGxcEgEc6RFu",
+      },
+    ],
+};
 
 class PeerConnection extends Emitter {
   /**
